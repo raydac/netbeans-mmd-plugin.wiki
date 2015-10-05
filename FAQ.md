@@ -2,7 +2,7 @@
 ## Drag-and-Drop files from NetBeans explorer
 You can drag and drop NetBeans explorer nodes just to topics, if such node contains a link to file then the file link will be added to the target topic. If the file in the project scope then the path will be relative one else it will be an absolute path and in the case the file icon will contain special yellow marker.  
 
-## Drag-and-Drop topics in map
+## Drag-and-Drop topics within a mind map
 Reordering of topics in the mind map is allowed through D&D operations. In the case you see the destination position of the dragged topic which is shown as half-transparent area. If you start dragging of topic with pressed CTRL button then the dragged topic will be added as a "Jump" to the destination topic.
 
 
