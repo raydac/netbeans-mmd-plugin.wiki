@@ -1,0 +1,13 @@
+# Drag-and-Drop
+## Drag-and-Drop files from explorer
+You can drag and drop NetBeans explorer nodes just to topics, if such node contains a link to file then the file link will be added to the target topic. If the file in the project scope then the path will be relative one else it will be an absolute path and in the case the file icon will contain special yellow marker.  
+
+## Drag-and-Drop topics
+Reordering of topics in the mind map is allowed through D&D operations. In the case you see the destination position of the dragged topic which is shown as half-transparent area. If you start dragging of topic with pressed CTRL button then the dragged topic will be added as a "Jump" to the destination topic.
+
+# Keyboard
+## Keyboard shortcuts
+- TAB - if there is focused topic then a TAB pressing will generate new child for the topic and start edit mode for the new topic
+- ESC - if there is a topic in edit mode then the edition will be canceled, if the the topic can be removed because doesn't contain any info, then it will be removed.  
+- CTRL+SPACE - if press the combination in focused map but without any focused element, then the root will be selected. If the combination pressed with focused element in the map then the edit mode for the element will be started.
+- CURESOR KEYS - allows navigation in the map
