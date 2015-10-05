@@ -7,7 +7,7 @@ Reordering of topics in the mind map is allowed through D&D operations. In the c
 
 # Keyboard
 ## Keyboard shortcuts
-- TAB - if there is focused topic then a TAB pressing will generate new child for the topic and start edit mode for the new topic
-- ESC - if there is a topic in edit mode then the edition will be canceled, if the the topic can be removed because doesn't contain any info, then it will be removed.  
-- CTRL+SPACE - if press the combination in focused map but without any focused element, then the root will be selected. If the combination pressed with focused element in the map then the edit mode for the element will be started.
-- CURESOR KEYS - allows navigation in the map
+- _TAB_ - if there is focused topic then a TAB pressing will generate new child for the topic and start edit mode for the new topic
+- _ESC_ - if there is a topic in edit mode then the edition will be canceled, if the the topic can be removed because doesn't contain any info, then it will be removed.  
+- _CTRL+SPACE_ - if press the combination in focused map but without any focused element, then the root will be selected. If the combination pressed with focused element in the map then the edit mode for the element will be started.
+- _CURSOR KEYS_ - allows navigation in the map
