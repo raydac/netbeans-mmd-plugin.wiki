@@ -11,4 +11,5 @@ Reordering of topics in the mind map is allowed through D&D operations. In the c
 - __TAB__ - if there is focused topic then a TAB pressing will generate new child for the topic and start edit mode for the new topic
 - __ESC__ - if there is a topic in edit mode then the edition will be canceled, if the the topic can be removed because doesn't contain any info, then it will be removed.  
 - __CTRL+SPACE__ - if press the combination in focused map but without any focused element, then the root will be selected. If the combination pressed with focused element in the map then the edit mode for the element will be started.
+- __ENTER__ - if there is a focused topic then its new child will be created and the topic edit mode will be activated. If press the key during the topic text edit mode then text will be saved and the mode will be deactivated. If you want place ENTER into text of topic then use SHIFT+ENTER.
 - __CURSOR KEYS__ - allows navigation in the map
