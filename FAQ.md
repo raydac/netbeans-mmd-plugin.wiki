@@ -1,3 +1,7 @@
+# Mouse wheel
+## Scale map
+Mouse wheel allows to scale map if to press CTRL in the same time.
+
 # Drag-and-Drop
 ## Drag-and-Drop files from NetBeans explorer
 You can drag and drop NetBeans explorer nodes just to topics, if such node contains a link to file then the file link will be added to the target topic. If the file in the project scope then the path will be relative one else it will be an absolute path and in the case the file icon will contain special yellow marker.  
