@@ -1,3 +1,7 @@
+# File paths
+## Relative paths
+the Plugin calculates paths only relative to the project(module) folder, all links to files placed outbound of the zone, will be saved as absolute ones. It is possible to disable saving of relative paths and use only absolute ones through plugin (facet in IDEA) options. An Absolute file path has special mark on mind map. 
+
 # Mouse wheel
 ## Scale map
 Mouse wheel allows to scale map if to press CTRL in the same time.
@@ -7,7 +11,7 @@ Mouse wheel allows to scale map if to press CTRL in the same time.
 You can drag and drop NetBeans explorer nodes just to topics, if such node contains a link to file then the file link will be added to the target topic. If the file in the project scope then the path will be relative one else it will be an absolute path and in the case the file icon will contain special yellow marker.  
 
 ## Drag-and-Drop topics within a mind map
-Reordering of topics in the mind map is allowed through D&D operations. In the case you see the destination position of the dragged topic which is shown as half-transparent area. If you start dragging of topic with pressed CTRL button then the dragged topic will be added as a "Jump" to the destination topic.
+Reordering of topics in the mind map is allowed through D&D operations. In the case you see the destination position of the dragged topic which is shown as half-transparent area. If you start dragging of topic with pressed CTRL (in Mac also CMND) button then the dragged topic will be added as a "Jump" to the destination topic.
 
 
 # Keyboard
