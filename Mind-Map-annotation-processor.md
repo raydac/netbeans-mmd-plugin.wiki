@@ -8,7 +8,7 @@ Some code-snipet for maven pom.xml
         <dependency>
             <groupId>com.igormaznitsa</groupId>
             <artifactId>mind-map-annotations</artifactId>
-            <version>${project.version}</version>
+            <version>1.6.0</version>
             <scope>provided</scope>
         </dependency>
     </dependencies>
@@ -63,11 +63,10 @@ Some code-snipet for maven pom.xml
                         <annotationProcessorPath>
                             <groupId>com.igormaznitsa</groupId>
                             <artifactId>mind-map-annotation-processor</artifactId>
-                            <version>${project.version}</version>
+                            <version>1.6.0</version>
                         </annotationProcessorPath>
                     </annotationProcessorPaths>
                     <compilerArgs>
-                        <compilerArg>-J-Djava.awt.headless=true</compilerArg>
                         <compilerArg>-Ammd.file.link.base.folder=${mmd.basedir}</compilerArg>
                     </compilerArgs>
                     <release>9</release>
