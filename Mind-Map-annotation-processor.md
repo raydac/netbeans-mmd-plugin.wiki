@@ -69,9 +69,6 @@ Some code-snipet for maven pom.xml
                     <compilerArgs>
                         <compilerArg>-Ammd.file.link.base.folder=${mmd.basedir}</compilerArg>
                     </compilerArgs>
-                    <release>9</release>
-                    <source>9</source>
-                    <target>9</target>
                 </configuration>
             </plugin>
         </plugins>
