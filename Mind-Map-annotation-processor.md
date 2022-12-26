@@ -1,7 +1,20 @@
 
 # Description
 
-Since 1.6.0 it is possible to mark Java code by source level annotations. Special annotation processor can generate MMD files from sources.
+Since 1.6.0 it is possible to mark Java code by source level annotations. Special annotation processor can find source level annotations during compilation phase and generate MMD files.
+
+Annotation processor provided in maven central repository as __`com.igormaznitsa:mind-map-annotation-processor:1.6.0`__ and should be attached to build process.
+
+## Annotation processor options
+Processor provides number of options which allow tune process and result.
+
+- __mmd.target.folder__ - parameter provides target folder where all generated MMD files should be collected, if it is not provided then MMD files will be generated next to files contain their source _MmdFile_ annotation.
+- __mmd.file.link.base.folder__ - parameter allows define base project root folder which is very important if you going to use SciaReto editor or plug-ins to view content and jump through file links, because the folder will be used as base to calculate relative path.
+- __mmd.file.root.folder__ - folder resticts possibility to create new files, play security role if defined and close way to create files in unexpected places. If not defined then value from __mmd.target.folder__ will be used.
+- __mmd.dry.start__ - boolean flag if true then process will be started in dry mode, i.e. all annotations and files will be processed but no any result will be created, can be used for diagnostic purposes. Default is __false__
+- __mmd.folder.create__ - boolean flag allows create folder defined in __mmd.target.folder__ if true, else process failed if target folder not exists. Default is __false__
+- __mmd.file.overwrite__ - boolean flag if true then it allows overwrite existing files during processing. By default is __true__
+
 
 Keep in mind that file links are built from root maven project for it I use special plugin which finds and provide root folder as property.
 
