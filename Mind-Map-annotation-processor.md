@@ -9,7 +9,7 @@ Keep in mind that file links are built from root maven project for it I use spec
 
 ## Gradle
 
-In case Gradle, just add one more task into your `build.gradle`. Task called `mmdoc`. Call of the task will generate __mmdDoc__ folder in root project directory tree and all MMD files will be collected there. It is better to use external folder instead of direct source folder (which in use by default) because IDE can detect changes and result can be different for incremental build.
+In case Gradle, just add one more task into your `build.gradle`. Task called `mmddoc`. Call of the task will generate __mmdDoc__ folder in root project directory tree and all MMD files will be collected there. It is better to use external folder instead of direct source folder (which in use by default) because IDE can detect changes and result can be different for incremental build.
 
 ```gradle
 dependencies {
