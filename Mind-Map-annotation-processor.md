@@ -11,7 +11,7 @@ Keep in mind that file links are built from root maven project for it I use spec
 
 In case Gradle, just add one more task into your `build.gradle`. Task called `mmdoc`. Call of the task will generate __mmdDoc__ folder in root project directory tree and all MMD files will be collected there. It is better to use external folder instead of direct source folder (which in use by default) because IDE can detect changes and result can be different for incremental build.
 
-```groovy
+```gradle
 dependencies {
     implementation 'com.igormaznitsa:mind-map-annotations:1.6.0'
 }
