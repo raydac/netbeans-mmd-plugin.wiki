@@ -130,9 +130,6 @@ Below you can see code-snipet adding __`mmddoc`__ profile into build process. Ju
                 <goals>
                   <goal>clean</goal>
                 </goals>
-                <configuration>
-                  <excludeDefaultDirectories>true</excludeDefaultDirectories>
-                </configuration>
               </execution>
             </executions>
           </plugin>
