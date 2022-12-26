@@ -3,9 +3,24 @@
 
 Since 1.6.0 it is possible to mark Java code by source level annotations. Special annotation processor can find source level annotations during compilation phase and generate MMD files.
 
+## Annotations
+
+Package __`com.igormaznitsa:mind-map-annotations:1.6.0`__ contains set of source level annotations which allows mark different source elements and generate MMD files based on marking annotations. All annotations source level ones so that they play role only during build process.
+
+### MmdFile
+Annotation `MmdFile` is very important one because describes MMD file and allows to provide path for it, root topic info and another auxiliary information.
+
+### MmdFileRef
+The annotation provides way to point already defined __MmdFile__ annotation through UID or a class contains such annotation.
+
+### MmdTopic
+The annotation describes one mind map node and it desires a mmd file to be added. Processor will be looking for __MmdFile__ annotation through hierarchy and first one will be uaed as the target to place the node.
+
+## Annotation processor
+
 Annotation processor provided in maven central repository as __`com.igormaznitsa:mind-map-annotation-processor:1.6.0`__ and should be attached to build process.
 
-## Annotation processor options
+### Annotation processor options
 Processor provides number of options which allow tune process and result.
 
 - __mmd.target.folder__ - parameter provides target folder where all generated MMD files should be collected, if it is not provided then MMD files will be generated next to files contain their source _MmdFile_ annotation.
@@ -63,7 +78,7 @@ tasks.register('mmddoc') {
 
 ## Maven
 
-Some code-snipet for maven pom.xml
+Below you can see code-snipet adding __`mmddoc`__ profile into build process. Just add it into your pom.xml and execute `mvn clean compile -Pmmddoc`. In result __mmdDoc__ folder of your root project, you will find all generated mmd files.
 ```xml
     <dependencies>
         <dependency>
@@ -73,65 +88,74 @@ Some code-snipet for maven pom.xml
             <scope>provided</scope>
         </dependency>
     </dependencies>
-
-    <build>
+  <profiles>
+    <profile>
+      <id>mmddoc</id>
+      <properties>
+        <mmdDoc.folder>mmdDoc</mmdDoc.folder>
+      </properties>
+      <build>
         <plugins>
-            <plugin>
-                <groupId>org.commonjava.maven.plugins</groupId>
-                <artifactId>directory-maven-plugin</artifactId>
-                <version>1.0</version>
-                <executions>
-                    <execution>
-                        <id>directories</id>
-                        <goals>
-                            <goal>highest-basedir</goal>
-                        </goals>
-                        <phase>initialize</phase>
-                        <configuration>
-                            <property>mmd.basedir</property>
-                        </configuration>
-                    </execution>
-                </executions>
-            </plugin>
-            <plugin>
-                <artifactId>maven-clean-plugin</artifactId>
+          <plugin>
+            <groupId>org.commonjava.maven.plugins</groupId>
+            <artifactId>directory-maven-plugin</artifactId>
+            <version>1.0</version>
+            <executions>
+              <execution>
+                <id>directories</id>
+                <goals>
+                  <goal>highest-basedir</goal>
+                </goals>
+                <phase>initialize</phase>
                 <configuration>
-                    <filesets>
-                        <fileset>
-                            <directory>${project.basedir}</directory>
-                            <includes>
-                                <include>**/*.mmd</include>
-                            </includes>
-                            <followSymlinks>false</followSymlinks>
-                        </fileset>
-                    </filesets>
+                  <property>mmd.basedir</property>
                 </configuration>
-                <executions>
-                    <execution>
-                        <id>remove-all-mindmaps</id>
-                        <phase>initialize</phase>
-                        <goals>
-                            <goal>clean</goal>
-                        </goals>
-                    </execution>
-                </executions>
-            </plugin>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-compiler-plugin</artifactId>
+              </execution>
+            </executions>
+          </plugin>
+          <plugin>
+            <artifactId>maven-clean-plugin</artifactId>
+            <configuration>
+              <filesets>
+                <fileset>
+                  <directory>${mmd.basedir}${file.separator}${mmdDoc.folder}</directory>
+                  <followSymlinks>false</followSymlinks>
+                </fileset>
+              </filesets>
+            </configuration>
+            <executions>
+              <execution>
+                <id>clear-mmd-folder</id>
+                <phase>initialize</phase>
+                <goals>
+                  <goal>clean</goal>
+                </goals>
                 <configuration>
-                    <annotationProcessorPaths>
-                        <annotationProcessorPath>
-                            <groupId>com.igormaznitsa</groupId>
-                            <artifactId>mind-map-annotation-processor</artifactId>
-                            <version>1.6.0</version>
-                        </annotationProcessorPath>
-                    </annotationProcessorPaths>
-                    <compilerArgs>
-                        <compilerArg>-Ammd.file.link.base.folder=${mmd.basedir}</compilerArg>
-                    </compilerArgs>
+                  <excludeDefaultDirectories>true</excludeDefaultDirectories>
                 </configuration>
-            </plugin>
+              </execution>
+            </executions>
+          </plugin>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-compiler-plugin</artifactId>
+            <configuration>
+              <annotationProcessorPaths>
+                <annotationProcessorPath>
+                  <groupId>com.igormaznitsa</groupId>
+                  <artifactId>mind-map-annotation-processor</artifactId>
+                  <version>1.6.0</version>
+                </annotationProcessorPath>
+              </annotationProcessorPaths>
+              <compilerArgs>
+                <compilerArg>-Ammd.file.link.base.folder=${mmd.basedir}</compilerArg>
+                <compilerArg>-Ammd.target.folder=${mmd.basedir}${file.separator}${mmdDoc.folder}</compilerArg>
+                <compilerArg>-Ammd.folder.create=true</compilerArg>
+              </compilerArgs>
+            </configuration>
+          </plugin>
         </plugins>
-    </build>
+      </build>
+    </profile>
+  </profiles>
 ```
