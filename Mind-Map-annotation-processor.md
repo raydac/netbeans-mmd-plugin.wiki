@@ -5,7 +5,7 @@ Since 1.6.0 it is possible to mark Java code by source level annotations. Specia
 
 ## Annotations
 
-Package __`com.igormaznitsa:mind-map-annotations:1.6.0`__ contains set of source level annotations which allows mark different source elements and generate MMD files based on marking annotations. All annotations source level ones so that they play role only during build process.
+Package __`com.igormaznitsa:mind-map-annotations:1.6.0`__ contains set of source level annotations which allows mark different source elements and generate MMD files based on marking annotations. All annotations source level ones so that they play role only during build process. As example you can see [sources of tests for the tool](https://github.com/raydac/netbeans-mmd-plugin/tree/master/mind-map/mind-map-annotation-processor-it/src/main/java/com/igormaznitsa/mindmap/annoit).
 
 ### MmdFile
 Annotation `MmdFile` is very important one because describes MMD file and allows to provide path for it, root topic info and another auxiliary information.
