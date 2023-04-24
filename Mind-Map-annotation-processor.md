@@ -5,7 +5,7 @@ Since 1.6.0 it is possible to mark Java code by source level annotations. Specia
 
 ## Annotations
 
-Package __`com.igormaznitsa:mind-map-annotations:1.6.1`__ contains set of source level annotations which allows mark different source elements and generate MMD files based on marking annotations. All annotations source level ones so that they play role only during build process. As example you can see [sources of tests for the tool](https://github.com/raydac/netbeans-mmd-plugin/tree/master/mind-map/mind-map-annotation-processor-it/src/main/java/com/igormaznitsa/mindmap/annoit).
+Package __`com.igormaznitsa:mind-map-annotations:1.6.3`__ contains set of source level annotations which allows mark different source elements and generate MMD files based on marking annotations. All annotations source level ones so that they play role only during build process. As example you can see [sources of tests for the tool](https://github.com/raydac/netbeans-mmd-plugin/tree/master/mind-map/mind-map-annotation-processor-it/src/main/java/com/igormaznitsa/mindmap/annoit).
 
 ### MmdFile
 Annotation `MmdFile` is very important one because describes MMD file and allows to provide path for it, root topic info and another auxiliary information.
@@ -18,7 +18,7 @@ The annotation describes one mind map node and it desires a mmd file to be added
 
 ## Annotation processor
 
-Annotation processor provided in maven central repository as __`com.igormaznitsa:mind-map-annotation-processor:1.6.0`__ and should be attached to build process.
+Annotation processor provided in maven central repository as __`com.igormaznitsa:mind-map-annotation-processor:1.6.3`__ and should be attached to build process.
 
 ### Annotation processor options
 Processor provides number of options which allow tune process and result.
@@ -41,7 +41,7 @@ In case Gradle, just add one more task into your `build.gradle`. Task called `mm
 
 ```gradle
 dependencies {
-    implementation 'com.igormaznitsa:mind-map-annotations:1.6.1'
+    implementation 'com.igormaznitsa:mind-map-annotations:1.6.3'
 }
 
 tasks.register('mmddoc') {
@@ -54,7 +54,7 @@ tasks.register('mmddoc') {
     logger.info("Target MMD doc folder: {}", mmdTargetFolder)
 
     dependencies {
-        annotationProcessor 'com.igormaznitsa:mind-map-annotation-processor:1.6.1'
+        annotationProcessor 'com.igormaznitsa:mind-map-annotation-processor:1.6.3'
     }
 
     compileJava.outputs.upToDateWhen {false}
@@ -84,7 +84,7 @@ Below you can see code-snipet adding __`mmddoc`__ profile into build process. Ju
    <dependency>
       <groupId>com.igormaznitsa</groupId>
       <artifactId>mind-map-annotations</artifactId>
-      <version>1.6.1</version>
+      <version>1.6.3</version>
       <scope>provided</scope>
    </dependency>
 </dependencies>
@@ -144,7 +144,7 @@ Below you can see code-snipet adding __`mmddoc`__ profile into build process. Ju
                             <annotationProcessorPath>
                                 <groupId>com.igormaznitsa</groupId>
                                 <artifactId>mind-map-annotation-processor</artifactId>
-                                <version>1.6.1</version>
+                                <version>1.6.3</version>
                             </annotationProcessorPath>
                         </annotationProcessorPaths>
                         <compilerArgs combine.children="append">
