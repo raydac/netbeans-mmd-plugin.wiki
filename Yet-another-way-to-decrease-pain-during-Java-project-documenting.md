@@ -98,3 +98,31 @@ Lets rebuild our project again and now we have correctly working link in the MMD
 
 # Add more info on the map
 
+It is time to enrich our map and add more important info on it, for instance info about HTTP controllers and their published methods. Lets start from the class __VetController__ describes vets. Go to the class and add annotations to its header.
+```java
+@MmdFileRef(uid = "MAIN_APP")
+@MmdTopic(title = "Vet", path = { "Controllers" })
+@Controller
+class VetController {
+...
+}
+```
+What do they mean? The first one __MmdFileRef__. It tells the annotation processor to use the file with identifier __MAIN_APP__ for all mind map nodes found among child elements. Recall that the identifier we set to the annotation in __PetClinicApplication__ so the file will be in use. The next annotation is __MmdTopic__. It creates some record on the mind map with text __Vet__ and file link exactly to the file place where it is defined. But to highlight "controller" and keep it apart, I added path with a node titled as "Controllers" (the annotation processor will create such mind map node automatically). The result of new project build shown below.
+  
+![image](https://github.com/raydac/netbeans-mmd-plugin/assets/3008810/c9ad4cb6-46cb-443e-9372-4edc50ef7d1e)   
+Our map now carrying important information and any use can open it and very quickly to figure out where the application root is, and where the Vet controller is. But lets add more information about controllers. The Vet class contains HTTP  methods, they should be added to the map. To do it, we should add MmdTopic annotations to the methods in VetController.
+```java
+@MmdTopic(title = "showVetList", note = "GET /vets.html")
+@GetMapping("/vets.html")
+public String showVetList(@RequestParam(defaultValue = "1") int page, 
+Model model) {
+...
+}
+
+@MmdTopic(title = "showResourcesVetList", note = "GET /vets")
+@GetMapping({ "/vets" })
+public @ResponseBody Vets showResourcesVetList() {
+...
+}
+```
+
