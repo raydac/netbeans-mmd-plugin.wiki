@@ -125,4 +125,124 @@ public @ResponseBody Vets showResourcesVetList() {
 ...
 }
 ```
+After rebuild, the document changed
+![image](https://github.com/raydac/netbeans-mmd-plugin/assets/3008810/6ed1ed7c-f78b-430c-94bf-3185975da1eb)   
+So, now in any moment we can open our map and find required HTTP methods through one click.
 
+# Add one more controller
+
+Let add one more controller into the map. It is the controller processing pet owners defined in the __OwnerController__ class. As the first one we will add MMD file link to define the target MMD file.
+```java
+@MmdFileRef(uid = "MAIN_APP")
+@MmdTopic(title = "Owner", path = { "Controllers" })
+@Controller
+class OwnerController {
+...
+}
+```
+We see new info on the map.
+![image](https://github.com/raydac/netbeans-mmd-plugin/assets/3008810/3eaa3223-2457-46c0-8efe-4152c0b570ff)
+After mark of its HTTP methods, we see rich map.
+![image](https://github.com/raydac/netbeans-mmd-plugin/assets/3008810/50dbab83-3d88-494a-afb3-8a56ad551ff5)
+
+# Lets examine marks for methods
+
+Let examine our mark for method __showOwner__ in class __OwnerController__
+```java
+@MmdTopic(title = "showOwner", note = "GET /owners/{ownerId}")
+@GetMapping("/owners/{ownerId}")
+public ModelAndView showOwner(@MmdTopic(title = "ownerId") 
+@PathVariable("ownerId") int ownerId) {
+...
+}
+```
+I would like to highlight that there is __MmdTopic__ annotation marking __ownerId__ method argument and the annotation added on the map as a child node for the method.
+
+# Tune folder for generated documents
+
+Currently MMD documents generated just in the source folder among Java files. It is no so good to mix generated files and sources so we should move them into special folder. Lets add pair additional parameters to the annotation configuration.
+```xml
+<compilerArg>-Ammd.target.folder=${project.basedir}/.projectKnowledge</compilerArg>
+<compilerArg>-Ammd.folder.create=true</compilerArg>
+```
+The first parameter defines the folder where we're going to keep generated files. I have chosen __.projectKnowledge__ because historically my ID plugins automatically recognizing the folder.
+![image](https://github.com/raydac/netbeans-mmd-plugin/assets/3008810/779f796b-b467-40ff-9ec2-10596652b898)
+So above I have described minimal use of the tool. It is possible to change map node colors, add URLs, emoticons, internal jumps between nodes. It is very important understand that now we have some project map, it can be refreshed in any moment or even every build and anyone can quickly find information about implementation places. Any changes in source file names, any refactoring, after mind map rebuild will be correctly represented.
+
+# Multi-module project processing
+
+__PetClinic__ is some easy single module project. It is very seldom situation in Java world. Usually developers work with multi-module deep hierarchical projects. My IDE plugins calculate paths relatively to the project root and as the root they use the top project folder. It is not very compatible with use of maven parameter _project.basedir_ and needs more complex approach. To get the top project folder, I use a special Maven plugin. If to improve our Maven profile to process multi-module hierarchy it will look like so
+```xml
+<profile>
+  <id>mmddoc</id>
+  <properties>
+    <mmdDoc.folder>.projectKnowledge</mmdDoc.folder>
+  </properties>
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.commonjava.maven.plugins</groupId>
+        <artifactId>directory-maven-plugin</artifactId>
+        <version>1.0</version>
+        <executions>
+          <execution>
+            <id>directories</id>
+            <goals>
+              <goal>highest-basedir</goal>
+            </goals>
+            <phase>initialize</phase>
+            <configuration>
+              <property>mmd.basedir</property>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <configuration>
+          <annotationProcessorPaths combine.children="append">
+            <annotationProcessorPath>
+              <groupId>com.igormaznitsa</groupId>
+              <artifactId>mind-map-annotation-processor</artifactId>
+              <version>1.6.3</version>
+            </annotationProcessorPath>
+          </annotationProcessorPaths>
+          <compilerArgs combine.children="append">
+            <compilerArg>-Ammd.file.link.base.folder=${mmd.basedir}</compilerArg>
+            <compilerArg>-Ammd.target.folder=${project.basedir}${file.separator}${mmdDoc.folder}</compilerArg>
+            <compilerArg>-Ammd.folder.create=true</compilerArg>
+          </compilerArgs>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</profile>
+```
+The [directory-maven-plugin](https://github.com/jdcasey/directory-maven-plugin) finds the highest project folder in hierarchy and place the found folder into __mmd.basedir__ property.
+Also it is useful to add folder cleaning.
+```xml
+<plugin>
+  <artifactId>maven-clean-plugin</artifactId>
+  <configuration>
+    <filesets>
+      <fileset>
+        <directory>${project.basedir}${file.separator}${mmdDoc.folder}</directory>
+        <followSymlinks>false</followSymlinks>
+      </fileset>
+    </filesets>
+  </configuration>
+  <executions>
+    <execution>
+      <id>clear-mmd-folder</id>
+      <phase>initialize</phase>
+      <goals>
+        <goal>clean</goal>
+      </goals>
+      <configuration>
+        <excludeDefaultDirectories>true</excludeDefaultDirectories>
+      </configuration>
+    </execution>
+  </executions>
+</plugin>
+```
