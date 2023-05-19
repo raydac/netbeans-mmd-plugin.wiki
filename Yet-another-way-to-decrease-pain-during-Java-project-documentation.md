@@ -2,7 +2,7 @@ During my career, very often I saw projects that were absolutely non-transparent
 
 # Preword
 
-In 2015 I was working in a company that didn't make good project documentation, and I made my own [IDE plugin and editor](https://www.igormaznitsa.com/netbeans-mmd-plugin/) to keep project documentation and records just among project sources. My solution uses a mind-mapping approach and saves documentation in Markdown compatible text format, called MMD in this case. 
+In 2015, I was working in a company that didn't spend a lot of time on project documentation, and I made my own [IDE plugin and editor](https://www.igormaznitsa.com/netbeans-mmd-plugin/) to keep project documentation and records just among project sources. My solution uses a mind-mapping approach and saves documentation in Markdown compatible text format, called MMD in this case. 
 
 My mind-map processing plugin allows me to create and edit them, but there can be some problems with file links in mind-maps that can lose their targets during refactoring. I had the idea to add support for refactoring the API of IDEs, but it looks like too much work and support. So, I decided to use a standard Java approach: annotation processors. It provides an IDE-independent way to work with sources in Java.  
 ![image](https://github.com/raydac/netbeans-mmd-plugin/assets/3008810/fdedeb63-ce78-4571-8ebc-8d91954ce076)   
