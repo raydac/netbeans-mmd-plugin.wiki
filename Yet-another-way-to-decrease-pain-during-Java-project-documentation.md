@@ -141,9 +141,9 @@ class OwnerController {
 }
 ```
 We see new information on the map.
-![image](https://github.com/raydac/netbeans-mmd-plugin/assets/3008810/3eaa3223-2457-46c0-8efe-4152c0b570ff)
-After marking its HTTP methods, we see a rich map.
-![image](https://github.com/raydac/netbeans-mmd-plugin/assets/3008810/50dbab83-3d88-494a-afb3-8a56ad551ff5)
+![image](https://github.com/raydac/netbeans-mmd-plugin/assets/3008810/3eaa3223-2457-46c0-8efe-4152c0b570ff)   
+So now our map is much rich one.   
+![image](https://github.com/raydac/netbeans-mmd-plugin/assets/3008810/50dbab83-3d88-494a-afb3-8a56ad551ff5)   
 
 # Lets examine marks for methods
 
