@@ -18,7 +18,7 @@ The annotation describes one mind map node and it desires a mmd file to be added
 
 ## Annotation processor
 
-Annotation processor provided in maven central repository as __`com.igormaznitsa:mind-map-annotation-processor:1.6.4`__ and should be attached to build process.
+Annotation processor provided in maven central repository as __`com.igormaznitsa:mind-map-annotation-processor:1.6.6`__ and should be attached to build process.
 
 ### Annotation processor options
 Processor provides number of options which allow tune process and result.
