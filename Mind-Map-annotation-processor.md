@@ -33,6 +33,28 @@ Processor provides number of options which allow tune process and result.
 
 Keep in mind that file links are built from root maven project for it I use special plugin which finds and provide root folder as property.
 
+### Marks inside method bodies
+
+Since 1.6.6 version added feature to place marks inside method bodies. Extended scope for `MmdTopic` annotation to support local variables but also added way to place marks in single line comments to cover code places non-allowed for annotating. Let's take a look at some code snippet:
+```Java
+@MmdTopic(title = "MARKED")
+@HasMmdMarkedElements
+public int internalTopics() {
+  //@MmdTopic(colorFill=white,path={"path1","path2","path3"}) pathCommentTopic
+
+  @MmdTopic(order = 3)
+  int a = 0;
+  @MmdTopic(order = 2)
+  int b = 1;
+  @MmdTopic(order = 1)
+  int c = 3;
+
+  //@MmdTopic(order=445) sum
+  return a + b + c;
+}
+```
+It is code snippet from tests shows how to mark code lines inside method body. As the first one the method should be marked by annotation `@HasMmdMarkedElements` to signal the annotation processor to analyze method body. In the case the annotation processor extracts annotations for local variables. To analyze annotations placed as line commentaries, there should be added true flag `mmd.comment.scan` for the processor and it will be analyzing whole method body text to extract annotations placed inside line comments. It is possible place just regular annotation as line comment or some short form like `//@MmdTopic Hello world`
+
 # Build tool integration
 
 ## Gradle
