@@ -29,7 +29,7 @@ Processor provides number of options which allow tune process and result.
 - __mmd.dry.start__ - boolean flag if true then process will be started in dry mode, i.e. all annotations and files will be processed but no any result will be created, can be used for diagnostic purposes. Default is __false__
 - __mmd.folder.create__ - boolean flag allows create folder defined in __mmd.target.folder__ if true, else process failed if target folder not exists. Default is __false__
 - __mmd.file.overwrite__ - boolean flag if true then it allows overwrite existing files during processing. By default is __true__
-
+- __mmd.comment.scan__ - boolean flag if true then allowed analyze of marked method bodies for commentaries containing MMD annotations
 
 Keep in mind that file links are built from root maven project for it I use special plugin which finds and provide root folder as property.
 
@@ -151,6 +151,7 @@ Below you can see code-snipet adding __`mmddoc`__ profile into build process. Ju
                             <compilerArg>-Ammd.file.link.base.folder=${mmd.basedir}</compilerArg>
                             <compilerArg>-Ammd.target.folder=${project.basedir}${file.separator}${mmdDoc.folder}</compilerArg>
                             <compilerArg>-Ammd.folder.create=true</compilerArg>
+                            <compilerArg>-Ammd.comment.scan=true</compilerArg>
                         </compilerArgs>
                     </configuration>
                 </plugin>
