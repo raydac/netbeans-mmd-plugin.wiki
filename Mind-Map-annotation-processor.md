@@ -5,7 +5,7 @@ Since 1.6.0 it is possible to mark Java code by source level annotations. Specia
 
 ## Annotations
 
-Package __`com.igormaznitsa:mind-map-annotations:1.6.6`__ contains set of source level annotations which allows mark different source elements and generate MMD files based on marking annotations. All annotations source level ones so that they play role only during build process. As example you can see [sources of tests for the tool](https://github.com/raydac/netbeans-mmd-plugin/tree/master/mind-map/mind-map-annotation-processor-it/src/main/java/com/igormaznitsa/mindmap/annoit).
+Package __`com.igormaznitsa:mind-map-annotations:1.6.8`__ contains set of source level annotations which allows mark different source elements and generate MMD files based on marking annotations. All annotations source level ones so that they play role only during build process. As example you can see [sources of tests for the tool](https://github.com/raydac/netbeans-mmd-plugin/tree/master/mind-map/mind-map-annotation-processor-it/src/main/java/com/igormaznitsa/mindmap/annoit).
 
 ### MmdFile
 Annotation `MmdFile` is very important one because describes MMD file and allows to provide path for it, root topic info and another auxiliary information.
@@ -30,6 +30,7 @@ Processor provides number of options which allow tune process and result.
 - __mmd.folder.create__ - boolean flag allows create folder defined in __mmd.target.folder__ if true, else process failed if target folder not exists. Default is __false__
 - __mmd.file.overwrite__ - boolean flag if true then it allows overwrite existing files during processing. By default is __true__
 - __mmd.comment.scan__ - boolean flag if true then allowed analyze of marked method bodies for commentaries containing MMD annotations
+- __mmd.target.format__ - format of target documents, it can have multiple values separated by comma (allowed values MMD,MINDMUP,FREEMIND,PLANTUML,SVG,PNG,MD,TXT,ASCIIDOC,ORGMODE) 
 
 Keep in mind that file links are built from root maven project for it I use special plugin which finds and provide root folder as property.
 
@@ -63,7 +64,7 @@ In case Gradle, just add one more task into your `build.gradle`. Task called `mm
 
 ```gradle
 dependencies {
-    implementation 'com.igormaznitsa:mind-map-annotations:1.6.6'
+    implementation 'com.igormaznitsa:mind-map-annotations:1.6.8'
 }
 
 tasks.register('mmddoc') {
@@ -106,7 +107,7 @@ Below you can see code-snipet adding __`mmddoc`__ profile into build process. Ju
    <dependency>
       <groupId>com.igormaznitsa</groupId>
       <artifactId>mind-map-annotations</artifactId>
-      <version>1.6.6</version>
+      <version>1.6.8</version>
       <scope>provided</scope>
    </dependency>
 </dependencies>
@@ -166,10 +167,11 @@ Below you can see code-snipet adding __`mmddoc`__ profile into build process. Ju
                             <annotationProcessorPath>
                                 <groupId>com.igormaznitsa</groupId>
                                 <artifactId>mind-map-annotation-processor</artifactId>
-                                <version>1.6.6</version>
+                                <version>1.6.8</version>
                             </annotationProcessorPath>
                         </annotationProcessorPaths>
                         <compilerArgs combine.children="append">
+                            <compilerArg>-Ammd.target.format=MMD,PLANTUML,PNG</compilerArg>
                             <compilerArg>-Ammd.file.link.base.folder=${mmd.basedir}</compilerArg>
                             <compilerArg>-Ammd.target.folder=${project.basedir}${file.separator}${mmdDoc.folder}</compilerArg>
                             <compilerArg>-Ammd.folder.create=true</compilerArg>
